@@ -62,7 +62,6 @@ public class Server
             string[] parts = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
 
 
-
             if (req.HttpMethod == "GET")
             {
 
@@ -139,7 +138,6 @@ public class Server
             {
                 Error = "not found",
             };
-
 
             await JSONhelper.SendJSON(resp, 500, response);
         }

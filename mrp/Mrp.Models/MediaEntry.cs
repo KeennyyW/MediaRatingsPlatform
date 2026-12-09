@@ -12,5 +12,9 @@ public class MediaEntry
     public int AgeRestriction { get; set; }
     public int CreatorId { get; set; }
     public List<string> Genres { get; set; } = new List<string>();
-         
+
+    public static implicit operator string(MediaEntry v)
+    {
+        throw new NotImplementedException();
+    }
 }
