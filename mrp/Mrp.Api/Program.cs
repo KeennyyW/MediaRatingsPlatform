@@ -13,8 +13,9 @@ DotNetEnv.Env.TraversePath().Load();
 
 var db = new Database();
 var userRepository = new AdoNetUserRepository(db.GetConnectionString());
+var UserRepositoryStub = new UserRepositoryStub();
 
-var userService = new UserService(userRepository);
+var userService = new UserService(UserRepositoryStub);
 var userController = new UserController(userService);
 
 var mediaRepository = new AdoNetMediaRepository(db.GetConnectionString());

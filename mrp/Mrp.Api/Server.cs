@@ -58,11 +58,6 @@ public class Server
             var req = context.Request;
             var resp = context.Response;
 
-            // Console.WriteLine("Request #: {0}", ++RequestCount);
-            // Console.WriteLine(req.Url.ToString());
-            // Console.WriteLine(req.HttpMethod);
-            // Console.WriteLine(req.UserHostName);
-            // Console.WriteLine(req.UserAgent);
             string path = context.Request.Url.AbsolutePath;
             string[] parts = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
 
@@ -120,12 +115,12 @@ public class Server
             }
             else
             {
-                var body = $"Still needs to be implemented You requested: {req.HttpMethod} {req.Url}\n";
-                var bytes = Encoding.UTF8.GetBytes(body);
-                resp.StatusCode = 200;
-                resp.ContentType = "text/plain; charset=utf-8";
-                resp.ContentLength64 = bytes.Length;
-                await resp.OutputStream.WriteAsync(bytes, 0, bytes.Length);
+                var response = new ApiResponse
+                {
+                    Error = $"method {req.HttpMethod} not allowed",
+                };
+
+                await JSONhelper.SendJSON(resp, 405, response);
 
             }
 

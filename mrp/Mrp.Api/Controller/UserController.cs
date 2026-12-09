@@ -31,7 +31,7 @@ public class UserController
                 PropertyNameCaseInsensitive = true
             };
 
-            RegisterRequest? request = JsonSerializer.Deserialize<RegisterRequest>(body, options);
+            RegisterRequest request = JsonSerializer.Deserialize<RegisterRequest>(body, options);
             string username = request.Username;
             string password = request.Password;
 
@@ -84,43 +84,17 @@ public class UserController
             }
 
         }
-        else if (parts[1] == "me")
-        {
-            string? header = context.Request.Headers["Authorization"];
 
-            var resp = context.Response;
-            if (header == null || !header.StartsWith("Bearer "))
-            {
-                await SendError(resp, 401, "No bearer token");  
-                return;
-            }
-
-            string token = header.Substring(7);
-            User? user = _userService.GetUserByToken(token);
-            
-            if (user == null)
-            {
-                await SendError(resp, 401, "user is null");
-                return;
-            }
-
-            var response =  new ApiResponse
-            {
-                Data = user.Username
-            };
-
-            await JSONhelper.SendJSON(resp, 200, response);
-        }
         
     }
 
-private async Task SendError(HttpListenerResponse resp, int statusCode, string message)
-{
-    var response = new ApiResponse 
-    { 
-        Error = message 
-    };
+    private async Task SendError(HttpListenerResponse resp, int statusCode, string message)
+    {
+        var response = new ApiResponse 
+        { 
+            Error = message 
+        };
 
-    await JSONhelper.SendJSON(resp, statusCode, response);
-}
+        await JSONhelper.SendJSON(resp, statusCode, response);
+    }
 }
